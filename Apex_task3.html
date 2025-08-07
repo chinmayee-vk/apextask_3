@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FunZone: Carousel & Jokes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f4f8;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .carousel-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .joke-section {
+      margin-top: 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .joke-section button {
+      background: #2575fc;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    .joke-section p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .carousel img {
+        max-height: 250px;
+      }
+
+      .nav-btn {
+        font-size: 1.2rem;
+        padding: 0.3rem 0.7rem;
+      }
+
+      .joke-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌟 FunZone: Carousel & Jokes App 🌟</h1>
+  </header>
+
+  <div class="container">
+    <!-- Image Carousel -->
+    <div class="carousel-box">
+      <button class="nav-btn prev">&#10094;</button>
+      <div class="carousel" id="carousel">
+        <img src="https://picsum.photos/id/1015/800/400" alt="Slide 1" />
+        <img src="https://picsum.photos/id/1016/800/400" alt="Slide 2" />
+        <img src="https://picsum.photos/id/1018/800/400" alt="Slide 3" />
+      </div>
+      <button class="nav-btn next">&#10095;</button>
+    </div>
+
+    <!-- Joke Section -->
+    <div class="joke-section">
+      <h2>😂 Want a Chuck Norris Joke?</h2>
+      <button onclick="fetchJoke()">Get Joke</button>
+      <p id="joke">Click the button to read a joke!</p>
+    </div>
+  </div>
+
+  <script>
+    // Carousel Logic
+    const carousel = document.getElementById("carousel");
+    const images = carousel.querySelectorAll("img");
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      const width = carousel.clientWidth;
+      carousel.style.transform = translateX(-${index * width}px);
+    }
+
+    document.querySelector(".next").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showSlide(currentIndex);
+    });
+
+    document.querySelector(".prev").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showSlide(currentIndex);
+    });
+
+    window.addEventListener("resize", () => showSlide(currentIndex));
+
+    // API Joke Logic
+    function fetchJoke() {
+      fetch("https://api.chucknorris.io/jokes/random")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("joke").textContent = data.value;
+        })
+        .catch(() => {
+          document.getElementById("joke").textContent = "Oops! Could not fetch a joke.";
+        });
+    }
+  </script>
+
+</body>
+</html>
